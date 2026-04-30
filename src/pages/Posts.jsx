@@ -9,6 +9,7 @@ function Posts() {
   const [comments, setComments] = useState([]);
   const [newComment, setNewComment] = useState("");
   const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetchPost();
@@ -24,6 +25,7 @@ function Posts() {
   }
 
   async function fetchPost() {
+    setLoading(true);
     const { data, error } = await supabase
       .from("posts")
       .select("*")
@@ -32,6 +34,7 @@ function Posts() {
 
     if (error) console.error(error);
     else setPost(data);
+    setLoading(false);
   }
 
   async function fetchComments() {
@@ -83,7 +86,7 @@ function Posts() {
     }
   }
 
-  if (!post) return <div>Loading...</div>;
+  if (loading) return <div>Loading...</div>;
 
   return (
     <div>
@@ -99,7 +102,14 @@ function Posts() {
           <button onClick={handleDelete}>Delete</button>
         </>
       )}
-
+      {post.video_url && (
+        <iframe
+          width="560"
+          height="315"
+          src={post.video_url.replace("watch?v=", "embed/")}
+          allowFullScreen
+        />
+      )}
       <h2>Comments</h2>
       {comments.map((comment) => (
         <div key={comment.id}>

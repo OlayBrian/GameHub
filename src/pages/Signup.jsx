@@ -15,12 +15,15 @@ function Signup() {
 
     if (error) {
       setError(error.message);
+    } else if (
+      data.user &&
+      data.user.identities &&
+      data.user.identities.length === 0
+    ) {
+      setError("Email already registered!");
+    } else if (data.session === null) {
+      setError("Please check your email to confirm your account!");
     } else {
-      // Create a profile for the new user
-      await supabase
-        .from("profiles")
-        .insert([{ id: data.user.id, profile_name: username }]);
-
       navigate("/");
     }
   }

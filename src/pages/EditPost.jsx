@@ -8,6 +8,7 @@ function EditPost() {
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [imageUrl, setImageUrl] = useState("");
+  const [imageFile, setImageFile] = useState(null);
 
   useEffect(() => {
     fetchPost();
@@ -28,11 +29,41 @@ function EditPost() {
     }
   }
 
+  async function handleImageUpload(file) {
+    const fileExt = file.name.split(".").pop();
+    const fileName = `${Math.random()}.${fileExt}`;
+
+    const { error } = await supabase.storage
+      .from("images")
+      .upload(fileName, file);
+
+    if (error) {
+      console.error(error);
+      return null;
+    }
+
+    const { data } = supabase.storage.from("images").getPublicUrl(fileName);
+
+    return data.publicUrl;
+  }
+
   async function handleUpdate(e) {
     e.preventDefault();
+
+    let uploadedUrl = imageUrl;
+
+    if (imageFile) {
+      uploadedUrl = await handleImageUpload(imageFile);
+    }
+
     const { error } = await supabase
       .from("posts")
-      .update({ title, body, image_url: imageUrl })
+      .update({
+        title,
+        body,
+        image_url: uploadedUrl,
+        updated_at: new Date().toISOString(),
+      })
       .eq("id", id);
 
     if (error) console.error(error);
@@ -59,6 +90,12 @@ function EditPost() {
         value={imageUrl}
         onChange={(e) => setImageUrl(e.target.value)}
       />
+      <input
+        type="file"
+        accept="image/jpeg, image/png"
+        onChange={(e) => setImageFile(e.target.files[0])}
+      />
+      <p>Or enter an image URL:</p>
       <button onClick={handleUpdate}>Save Changes</button>
       <button onClick={() => navigate(`/post/${id}`)}>Cancel</button>
     </div>
