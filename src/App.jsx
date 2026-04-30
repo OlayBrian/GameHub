@@ -6,11 +6,29 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Navbar from "./components/NavBar";
 import EditPost from "./pages/EditPost";
+import { useState, useEffect } from "react";
+import { supabase } from "./supabaseClient";
 
 function App() {
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setUser(session?.user ?? null);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
   return (
     <Router>
-      <Navbar></Navbar>
+      <Navbar user={user} />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/post/:id" element={<Posts />} />

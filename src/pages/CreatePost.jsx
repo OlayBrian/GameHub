@@ -11,14 +11,23 @@ function CreatePost() {
   async function handleSubmit(e) {
     e.preventDefault();
 
-    const { error } = await supabase.from("posts").insert([
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    console.log("User:", user);
+
+    const { data, error } = await supabase.from("posts").insert([
       {
         title,
         body,
         image_url: imageUrl,
         upvotes: 0,
+        user_id: user.id,
       },
     ]);
+
+    console.log("Data:", data);
+    console.log("Error:", error);
 
     if (error) {
       console.error(error);
