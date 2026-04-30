@@ -43,7 +43,7 @@ The following **required** functionality is completed:
 
 The following **optional** features are implemented:
 
-- [ ] Web app implements pseudo-authentication
+- [x] Web app implements pseudo-authentication
   - Users can only edit and delete posts or delete comments by entering the secret key, which is set by the user during post creation
   - **or** upon launching the web app, the user is assigned a random user ID. It will be associated with all posts and comments that they make and displayed on them
   - For both options, only the original user author of a post can update or delete it
@@ -57,7 +57,7 @@ The following **optional** features are implemented:
   - Users can set flags such as "Question" or "Opinion" while creating a post
   - Users can filter posts by flags on the home feed
   - Users can upload images directly from their local machine as an image file
-- [ ] Web app displays a loading animation whenever data is being fetched
+- [x] Web app displays a loading animation whenever data is being fetched
 
 The following **additional** features are implemented:
 
