@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { supabase } from "../supabaseClient";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
+import "./Posts.css";
 
 function Posts() {
   const { id } = useParams();
@@ -10,12 +12,15 @@ function Posts() {
   const [newComment, setNewComment] = useState("");
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [referencedPost, setReferencedPost] = useState(null);
+  const location = useLocation();
+  const fromRepost = location.state?.fromRepost;
 
   useEffect(() => {
     fetchPost();
     fetchComments();
     getUser();
-  }, []);
+  }, [id]);
 
   async function getUser() {
     const {
@@ -26,6 +31,8 @@ function Posts() {
 
   async function fetchPost() {
     setLoading(true);
+    setReferencedPost(null);
+
     const { data, error } = await supabase
       .from("posts")
       .select("*")
@@ -33,7 +40,10 @@ function Posts() {
       .single();
 
     if (error) console.error(error);
-    else setPost(data);
+    else {
+      setPost(data);
+      if (data.repost_id) fetchReferencedPost(data.repost_id);
+    }
     setLoading(false);
   }
 
@@ -86,41 +96,96 @@ function Posts() {
     }
   }
 
-  if (loading) return <div>Loading...</div>;
+  async function fetchReferencedPost(repostId) {
+    const { data, error } = await supabase
+      .from("posts")
+      .select("*")
+      .eq("id", repostId)
+      .single();
+
+    if (error) console.error(error);
+    else setReferencedPost(data);
+  }
+  if (loading) return <div className="posts-loading">Loading...</div>;
 
   return (
-    <div>
-      <h1>{post.title}</h1>
-      <p>{post.body}</p>
-      {post.image_url && <img src={post.image_url} alt="post" width="500" />}
-      <p>Upvotes: {post.upvotes}</p>
-      <button onClick={handleUpvote}>Upvote</button>
-
-      {user && user.id === post.user_id && (
-        <>
-          <button onClick={() => navigate(`/edit/${id}`)}>Edit</button>
-          <button onClick={handleDelete}>Delete</button>
-        </>
+    <div className="posts-page">
+      {fromRepost && (
+        <button className="post-back-button" onClick={() => navigate(-1)}>
+          Back to repost
+        </button>
       )}
-      {post.video_url && (
-        <iframe
-          width="560"
-          height="315"
-          src={post.video_url.replace("watch?v=", "embed/")}
-          allowFullScreen
-        />
-      )}
-      <h2>Comments</h2>
-      {comments.map((comment) => (
-        <div key={comment.id}>
-          <p>
-            <strong>{comment.profiles?.profile_name}</strong>: {comment.body}
-          </p>
+      <div className="post-detail-card">
+        <div className="post-header">
+          <h1>{post.title}</h1>
+          <p className="post-body">{post.body}</p>
         </div>
-      ))}
+
+        {referencedPost && (
+          <div className="post-reference-card">
+            <p className="post-reference-label">Referenced Post</p>
+            <Link
+              className="post-reference-link"
+              to={`/post/${referencedPost.id}`}
+              state={{ fromRepost: true }}
+            >
+              <h3>{referencedPost.title}</h3>
+            </Link>
+            <p>{referencedPost.body}</p>
+          </div>
+        )}
+
+        {post.image_url && (
+          <img className="post-media" src={post.image_url} alt="post" />
+        )}
+
+        {post.video_url && (
+          <iframe
+            className="post-media post-video"
+            src={post.video_url.replace("watch?v=", "embed/")}
+            allowFullScreen
+            title={post.title}
+          />
+        )}
+
+        <div className="post-meta-row">
+          <p className="post-id-badge">Repost ID: {post.id}</p>
+          <p>Upvotes: {post.upvotes}</p>
+        </div>
+
+        <div className="post-actions">
+          <button onClick={handleUpvote}>Upvote</button>
+
+          {user && user.id === post.user_id && (
+            <>
+              <button onClick={() => navigate(`/edit/${id}`)}>Edit</button>
+              <button onClick={handleDelete}>Delete</button>
+            </>
+          )}
+        </div>
+      </div>
+
+      <div className="comments-section">
+        <h2>Comments</h2>
+
+        <div className="comments-list">
+          {comments.length === 0 ? (
+            <div className="comments-empty">No comments yet.</div>
+          ) : (
+            comments.map((comment) => (
+              <div className="comment-card" key={comment.id}>
+                <p>
+                  <strong>{comment.profiles?.profile_name}</strong>:{" "}
+                  {comment.body}
+                </p>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
 
       {user && (
-        <div>
+        <div className="comment-form-card">
           <textarea
             placeholder="Add a comment..."
             value={newComment}

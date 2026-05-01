@@ -1,0 +1,86 @@
+.create-post-page {
+  width: min(900px, 92vw);
+  margin: 0 auto;
+  padding: 32px 20px;
+  display: grid;
+  gap: 24px;
+}
+
+.create-post-header {
+  display: grid;
+  gap: 8px;
+}
+
+.create-post-subtitle {
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.create-post-card {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.create-post-form {
+  display: grid;
+  gap: 18px;
+}
+
+.create-post-field {
+  display: grid;
+  gap: 8px;
+}
+
+.create-post-field label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.create-post-form input,
+.create-post-form select,
+.create-post-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  box-sizing: border-box;
+}
+
+.create-post-form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.create-post-helper {
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.create-post-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.create-post-actions button {
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--accent-bg);
+  color: var(--text-h);
+}
+
+@media (max-width: 768px) {
+  .create-post-page {
+    padding: 24px 16px;
+  }
+
+  .create-post-card {
+    padding: 18px;
+  }
+}

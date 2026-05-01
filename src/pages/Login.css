@@ -1,0 +1,93 @@
+.login-page {
+  width: min(520px, 92vw);
+  margin: 0 auto;
+  padding: 48px 20px;
+  display: grid;
+  gap: 24px;
+}
+
+.login-header {
+  display: grid;
+  gap: 8px;
+  text-align: center;
+}
+
+.login-subtitle {
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.login-card {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.login-form {
+  display: grid;
+  gap: 18px;
+}
+
+.login-field {
+  display: grid;
+  gap: 8px;
+}
+
+.login-field label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.login-form input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  box-sizing: border-box;
+}
+
+.login-error {
+  color: #dc2626;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.login-actions {
+  display: grid;
+  gap: 12px;
+}
+
+.login-actions button {
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--accent-bg);
+  color: var(--text-h);
+}
+
+.login-footer {
+  text-align: center;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.login-footer a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .login-page {
+    padding: 32px 16px;
+  }
+
+  .login-card {
+    padding: 18px;
+  }
+}

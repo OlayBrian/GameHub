@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { supabase } from "../supabaseClient";
 import { useNavigate, Link } from "react-router-dom";
+import "./Signup.css";
 
 function Signup() {
   const [email, setEmail] = useState("");
@@ -28,32 +29,72 @@ function Signup() {
     }
   }
 
+  async function handleGoogleSignup() {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+    });
+
+    if (error) console.error(error);
+  }
+
   return (
-    <div>
-      <h1>Sign Up</h1>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      <input
-        type="text"
-        placeholder="Username"
-        value={username}
-        onChange={(e) => setUsername(e.target.value)}
-      />
-      <input
-        type="email"
-        placeholder="Email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      />
-      <input
-        type="password"
-        placeholder="Password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-      />
-      <button onClick={handleSignup}>Sign Up</button>
-      <p>
-        Already have an account? <Link to="/login">Login</Link>
-      </p>
+    <div className="signup-page">
+      <div className="signup-header">
+        <h1>Sign Up</h1>
+        <p className="signup-subtitle">
+          Create an account so you can post, comment, and join in.
+        </p>
+      </div>
+
+      <div className="signup-card">
+        <form className="signup-form" onSubmit={handleSignup}>
+          {error && <p className="signup-error">{error}</p>}
+
+          <div className="signup-field">
+            <label htmlFor="signup-username">Username</label>
+            <input
+              id="signup-username"
+              type="text"
+              placeholder="Username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+            />
+          </div>
+
+          <div className="signup-field">
+            <label htmlFor="signup-email">Email</label>
+            <input
+              id="signup-email"
+              type="email"
+              placeholder="Email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
+
+          <div className="signup-field">
+            <label htmlFor="signup-password">Password</label>
+            <input
+              id="signup-password"
+              type="password"
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </div>
+
+          <div className="signup-actions">
+            <button type="submit">Sign Up</button>
+            <button type="button" onClick={handleGoogleSignup}>
+              Sign Up with Google
+            </button>
+          </div>
+
+          <p className="signup-footer">
+            Already have an account? <Link to="/login">Login</Link>
+          </p>
+        </form>
+      </div>
     </div>
   );
 }

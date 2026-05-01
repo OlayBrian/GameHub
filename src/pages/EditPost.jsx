@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { supabase } from "../supabaseClient";
 import { useParams, useNavigate } from "react-router-dom";
+import "./EditPost.css";
 
 function EditPost() {
   const { id } = useParams();
@@ -71,33 +72,71 @@ function EditPost() {
   }
 
   return (
-    <div>
-      <h1>Edit Post</h1>
-      <input
-        type="text"
-        placeholder="Title"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-      />
-      <textarea
-        placeholder="Body"
-        value={body}
-        onChange={(e) => setBody(e.target.value)}
-      />
-      <input
-        type="text"
-        placeholder="Image URL (optional)"
-        value={imageUrl}
-        onChange={(e) => setImageUrl(e.target.value)}
-      />
-      <input
-        type="file"
-        accept="image/jpeg, image/png"
-        onChange={(e) => setImageFile(e.target.files[0])}
-      />
-      <p>Or enter an image URL:</p>
-      <button onClick={handleUpdate}>Save Changes</button>
-      <button onClick={() => navigate(`/post/${id}`)}>Cancel</button>
+    <div className="edit-post-page">
+      <div className="edit-post-header">
+        <h1>Edit Post</h1>
+        <p className="edit-post-subtitle">
+          Update your post details and save the latest version.
+        </p>
+      </div>
+
+      <div className="edit-post-card">
+        <form className="edit-post-form" onSubmit={handleUpdate}>
+          <div className="edit-post-field">
+            <label htmlFor="edit-post-title">Title</label>
+            <input
+              id="edit-post-title"
+              type="text"
+              placeholder="Title"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+            />
+          </div>
+
+          <div className="edit-post-field">
+            <label htmlFor="edit-post-body">Body</label>
+            <textarea
+              id="edit-post-body"
+              placeholder="Body"
+              value={body}
+              onChange={(e) => setBody(e.target.value)}
+            />
+          </div>
+
+          <div className="edit-post-field">
+            <label htmlFor="edit-post-image-url">Image URL</label>
+            <input
+              id="edit-post-image-url"
+              type="text"
+              placeholder="Image URL (optional)"
+              value={imageUrl}
+              onChange={(e) => setImageUrl(e.target.value)}
+            />
+          </div>
+
+          <div className="edit-post-field">
+            <label htmlFor="edit-post-file">Upload New Image</label>
+            <p className="edit-post-helper">Or replace it by uploading a new file.</p>
+            <input
+              id="edit-post-file"
+              type="file"
+              accept="image/jpeg, image/png"
+              onChange={(e) => setImageFile(e.target.files[0])}
+            />
+          </div>
+
+          <div className="edit-post-actions">
+            <button type="submit">Save Changes</button>
+            <button
+              className="edit-post-cancel"
+              type="button"
+              onClick={() => navigate(`/post/${id}`)}
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }

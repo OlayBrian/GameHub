@@ -1,0 +1,90 @@
+.edit-post-page {
+  width: min(900px, 92vw);
+  margin: 0 auto;
+  padding: 32px 20px;
+  display: grid;
+  gap: 24px;
+}
+
+.edit-post-header {
+  display: grid;
+  gap: 8px;
+}
+
+.edit-post-subtitle {
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.edit-post-card {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.edit-post-form {
+  display: grid;
+  gap: 18px;
+}
+
+.edit-post-field {
+  display: grid;
+  gap: 8px;
+}
+
+.edit-post-field label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.edit-post-form input,
+.edit-post-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  box-sizing: border-box;
+}
+
+.edit-post-form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.edit-post-helper {
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.edit-post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.edit-post-actions button {
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--accent-bg);
+  color: var(--text-h);
+}
+
+.edit-post-cancel {
+  background: transparent;
+}
+
+@media (max-width: 768px) {
+  .edit-post-page {
+    padding: 24px 16px;
+  }
+
+  .edit-post-card {
+    padding: 18px;
+  }
+}
