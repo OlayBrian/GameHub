@@ -96,6 +96,16 @@ function Posts() {
     }
   }
 
+  async function handleDeleteComment(commentId) {
+    const { error } = await supabase
+      .from("comments")
+      .delete()
+      .eq("id", commentId);
+
+    if (error) console.error(error);
+    else fetchComments();
+  }
+
   async function fetchReferencedPost(repostId) {
     const { data, error } = await supabase
       .from("posts")
@@ -178,6 +188,14 @@ function Posts() {
                   <strong>{comment.profiles?.profile_name}</strong>:{" "}
                   {comment.body}
                 </p>
+                {user && user.id === comment.user_id && (
+                  <button
+                    className="comment-delete-button"
+                    onClick={() => handleDeleteComment(comment.id)}
+                  >
+                    Delete
+                  </button>
+                )}
               </div>
             ))
           )}

@@ -131,6 +131,18 @@
 
 .comment-card {
   padding: 14px 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.comment-delete-button {
+  width: fit-content;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
 }
 
 .comment-form-card {
@@ -158,6 +170,7 @@
   border-radius: 6px;
   background: var(--accent-bg);
   color: var(--text-h);
+  cursor: pointer;
 }
 
 @media (max-width: 768px) {

@@ -56,6 +56,10 @@ body {
   color: var(--text);
 }
 
+button {
+  cursor: pointer;
+}
+
 #root {
   width: 100%;
   max-width: 100%;

@@ -4,7 +4,7 @@ Submitted by: **Brian Ribeiro**
 
 This web app: **Works as a simple social media for people to talk about video games.**
 
-Time spent: **X** hours spent in total
+Time spent: **16** hours spent in total
 
 ## Required Features
 
@@ -61,30 +61,30 @@ The following **optional** features are implemented:
 
 The following **additional** features are implemented:
 
-- [ ] List anything else that you added to improve the site's functionality!
+- [x] List anything else that you added to improve the site's functionality!
+
+Changed up the css a good amount, so many changes, I don't even know where to start.
 
 ## Video Walkthrough
 
 Here's a walkthrough of implemented user stories:
 
-<img src='http://i.imgur.com/link/to/your/gif/file.gif' title='Video Walkthrough' width='' alt='Video Walkthrough' />
-
-<!-- Replace this with whatever GIF tool you used! -->
+<img src="Gif-walkthrough.gif" title='Video Walkthrough' width='' alt='Video Walkthrough' />
 
 GIF created with ...
 
-<!-- Recommended tools:
-[Kap](https://getkap.co/) for macOS
-[ScreenToGif](https://www.screentogif.com/) for Windows
-[peek](https://github.com/phw/peek) for Linux. -->
+EzGif.com
+Imgur
 
 ## Notes
 
 Describe any challenges encountered while building the app.
 
+Everything was such a pain, espeically the database.
+
 ## License
 
-    Copyright [yyyy] [name of copyright owner]
+    Copyright [y2026yyy] [Brian Ribeiro]
 
     Licensed under the Apache License, Version 2.0 (the "License");
     you may not use this file except in compliance with the License.
