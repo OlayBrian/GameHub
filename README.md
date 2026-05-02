@@ -52,7 +52,7 @@ The following **optional** features are implemented:
   - On the post page of the new post, the referenced post is displayed and linked, creating a thread
 - [x] Users can customize the interface
   - e.g., selecting the color scheme or showing the content and image of each post on the home feed
-- [x ] Users can add more characterics to their posts
+- [x] Users can add more characterics to their posts
   - Users can share and view web videos
   - Users can set flags such as "Question" or "Opinion" while creating a post
   - Users can filter posts by flags on the home feed
@@ -84,7 +84,7 @@ Everything was such a pain, espeically the database.
 
 ## License
 
-    Copyright [y2026yyy] [Brian Ribeiro]
+    Copyright [2026] [Brian Ribeiro]
 
     Licensed under the Apache License, Version 2.0 (the "License");
     you may not use this file except in compliance with the License.
