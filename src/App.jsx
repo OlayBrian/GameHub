@@ -4,6 +4,7 @@ import Posts from "./pages/Posts";
 import CreatePost from "./pages/CreatePost";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
+import ResetPassword from "./pages/ResetPassword";
 import Navbar from "./components/NavBar";
 import EditPost from "./pages/EditPost";
 import { useState, useEffect } from "react";
@@ -35,6 +36,7 @@ function App() {
         <Route path="/create" element={<CreatePost />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/edit/:id" element={<EditPost />} />
       </Routes>
     </Router>

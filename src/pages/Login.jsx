@@ -74,6 +74,9 @@ function Login() {
           <p className="login-footer">
             Don&apos;t have an account? <Link to="/signup">Sign up</Link>
           </p>
+          <p className="login-footer">
+            Forgot your password? <Link to="/reset-password">Reset it</Link>
+          </p>
         </form>
       </div>
     </div>
