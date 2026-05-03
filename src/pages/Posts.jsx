@@ -13,6 +13,9 @@ function Posts() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [referencedPost, setReferencedPost] = useState(null);
+  const [summary, setSummary] = useState("");
+  const [summaryLoading, setSummaryLoading] = useState(false);
+  const [summaryError, setSummaryError] = useState(null);
   const location = useLocation();
   const fromRepost = location.state?.fromRepost;
 
@@ -59,16 +62,16 @@ function Posts() {
   }
 
   async function handleUpvote() {
-  const { error } = await supabase.rpc("increment_post_upvotes", {
-    post_id_input: id,
-  });
+    const { error } = await supabase.rpc("increment_post_upvotes", {
+      post_id_input: id,
+    });
 
-  if (error) {
-    console.error(error);
-  } else {
-    setPost({ ...post, upvotes: post.upvotes + 1 });
+    if (error) {
+      console.error(error);
+    } else {
+      setPost({ ...post, upvotes: post.upvotes + 1 });
+    }
   }
-}
 
   async function handleDelete() {
     const { error } = await supabase.from("posts").delete().eq("id", id);
@@ -106,6 +109,72 @@ function Posts() {
 
     if (error) console.error(error);
     else fetchComments();
+  }
+
+  async function handleGenerateSummary() {
+    setSummaryLoading(true);
+    setSummaryError(null);
+
+    const LLM_API_KEY = import.meta.env.VITE_LLM_API_KEY;
+    const LLM_ENDPOINT = import.meta.env.VITE_LLM_ENDPOINT;
+    const commentsText =
+      comments.length > 0
+        ? comments
+            .map(
+              (comment) =>
+                `- ${comment.profiles?.profile_name || "Anonymous"}: ${
+                  comment.body
+                }`,
+            )
+            .join("\n")
+        : "No comments yet.";
+
+    try {
+      const response = await fetch(`${LLM_ENDPOINT}api/v1/messages`, {
+        method: "POST",
+        body: JSON.stringify({
+          model: "openai/gemma4:26b",
+          messages: [
+            {
+              role: "user",
+              content: `Summarize this forum post in 2-4 sentences. Include the main idea, community reaction, upvote count, and what the comments add.
+
+Title: ${post.title}
+Description: ${post.body || "No description provided."}
+Upvotes: ${post.upvotes}
+Comments:
+${commentsText}`,
+            },
+          ],
+        }),
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${LLM_API_KEY}`,
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error("The summary request failed.");
+      }
+
+      const aiResult = await response.json();
+      const generatedSummary =
+        aiResult?.content?.[0]?.text ||
+        aiResult?.choices?.[0]?.message?.content ||
+        aiResult?.message?.content ||
+        "";
+
+      if (!generatedSummary) {
+        throw new Error("The AI response did not include a summary.");
+      }
+
+      setSummary(generatedSummary.trim());
+    } catch (error) {
+      console.error("Failed to generate summary:", error);
+      setSummaryError("Could not generate a summary. Please try again.");
+    } finally {
+      setSummaryLoading(false);
+    }
   }
 
   async function fetchReferencedPost(repostId) {
@@ -174,6 +243,18 @@ function Posts() {
               <button onClick={handleDelete}>Delete</button>
             </>
           )}
+        </div>
+
+        <div className="post-summary-panel">
+          <div className="post-summary-header">
+            <h2>AI Summary</h2>
+            <button onClick={handleGenerateSummary} disabled={summaryLoading}>
+              {summaryLoading ? "Generating..." : "Generate Summary"}
+            </button>
+          </div>
+
+          {summaryError && <p className="post-summary-error">{summaryError}</p>}
+          {summary && <p className="post-summary-text">{summary}</p>}
         </div>
       </div>
 
