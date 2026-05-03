@@ -17,9 +17,11 @@ function Signup() {
       password,
       options: {
         data: {
-          username,
-        },
+        username,
+        profile_name: username,
+        full_name: username,
       },
+    },
     });
 
     if (error) {
