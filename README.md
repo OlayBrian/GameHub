@@ -63,7 +63,7 @@ The following **optional** features are implemented:
 
 The following **additional** features are implemented:
 
- -[x] Class Required Feature: Web App Deployment (5 points)
+- [x] Class Required Feature: Web App Deployment (5 points)
 - Use one of the following cloud deployment sites:
 - netlify, heroku,  (check for others)
 - provide your deployment URL in the github readme and submit your github repo link as part of this submission.
