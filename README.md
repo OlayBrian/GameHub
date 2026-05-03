@@ -1,12 +1,12 @@
 # Web Development Final Project - _GameHub_
 
-Live link: https://tourmaline-kelpie-85e2a1.netlify.app/
+Live link: https://bribeirogamehub.netlify.app/
 
 Submitted by: **Brian Ribeiro**  
 
 This web app: **Works as a simple social media for people to talk about video games.**
 
-Time spent: **16** hours spent in total
+Time spent: **18** hours spent in total
 
 ## Required Features
 
@@ -63,16 +63,16 @@ The following **optional** features are implemented:
 
 The following **additional** features are implemented:
 
- [x] Class Required Feature: Web App Deployment (5 points)
+ -[x] Class Required Feature: Web App Deployment (5 points)
 Use one of the following cloud deployment sites:
 netlify, heroku,  (check for others)
 - provide your deployment URL in the github readme and submit your github repo link as part of this submission.
 
-x] Class Required Feature:  Create a User Login & Signup and tie it in with Supabase backend (5 points)
+-[x] Class Required Feature:  Create a User Login & Signup and tie it in with Supabase backend (5 points)
   (Login 1pt - Signup - userid/pw - 1pts - Google/Apple id - 1pt - pw reset flow - 1pt. logout 1pt)
 https://supabase.com/features/email-loginLinks to an external site.
 
-[] Class Required Feature:  Use of LLM for app (5 points)
+-[x] Class Required Feature:  Use of LLM for app (5 points)
 Have LLM provide an overall summary of Post.  Need to provide title, description, posts, upvotes, comments. 
 Display LLM summary in a nice way on the UI
 
@@ -80,10 +80,17 @@ Display LLM summary in a nice way on the UI
 - [x] List anything else that you added to improve the site's functionality!
 
 Changed up the css a good amount, so many changes, I don't even know where to start.
+The post detail page includes an AI Summary panel that summarizes the post title, body, upvotes, and comments.
 
 ## Video Walkthrough
 
 Here's a walkthrough of implemented user stories:
+
+Canvas Gif Walkthrough:
+
+<img src="Canvas-Gif-Walkthrough.gif" title='Video Walkthrough' width='' alt='Video Walkthrough' />
+
+CodePath gif walkthrough:
 
 <img src="Gif-walkthrough.gif" title='Video Walkthrough' width='' alt='Video Walkthrough' />
 
