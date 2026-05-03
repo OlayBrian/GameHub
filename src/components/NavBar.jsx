@@ -5,6 +5,10 @@ import { useState, useEffect } from "react";
 
 function Navbar({ user }) {
   const [dark, setDark] = useState(true);
+  const profileName =
+    user?.user_metadata?.username ||
+    user?.user_metadata?.full_name ||
+    user?.email?.split("@")[0];
 
   useEffect(() => {
     document.body.classList.add("dark");
@@ -20,9 +24,12 @@ function Navbar({ user }) {
   }
   return (
     <nav className="navbar">
-      <Link className="navbar-brand" to="/">
-        Game Hub
-      </Link>
+      <div className="navbar-identity">
+        <Link className="navbar-brand" to="/">
+          Game Hub
+        </Link>
+        {user && <span className="navbar-user">Hi, {profileName}</span>}
+      </div>
 
       <div className="navbar-links navbar-links-center">
         <Link to="/">Home</Link>

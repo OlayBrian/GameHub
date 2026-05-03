@@ -41,7 +41,14 @@
 
 .post-header {
   display: grid;
-  gap: 10px;
+  gap: 14px;
+}
+
+.post-header h1 {
+  margin: 0;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .post-body {

@@ -14,6 +14,12 @@
   text-decoration: none;
   font-size: 1.1rem;
   font-weight: 700;
+}
+
+.navbar-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   justify-self: start;
 }
 
@@ -49,6 +55,13 @@
   color: var(--text-h);
 }
 
+.navbar-user {
+  color: var(--text-h);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 8px 10px;
+}
+
 .navbar-accent-link {
   background: var(--accent-bg);
   color: var(--accent);
@@ -76,7 +89,12 @@
 
   .navbar-brand {
     text-align: center;
+  }
+
+  .navbar-identity {
     justify-self: center;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .navbar-links,

@@ -59,14 +59,16 @@ function Posts() {
   }
 
   async function handleUpvote() {
-    const { error } = await supabase
-      .from("posts")
-      .update({ upvotes: post.upvotes + 1 })
-      .eq("id", id);
+  const { error } = await supabase.rpc("increment_post_upvotes", {
+    post_id_input: id,
+  });
 
-    if (error) console.error(error);
-    else setPost({ ...post, upvotes: post.upvotes + 1 });
+  if (error) {
+    console.error(error);
+  } else {
+    setPost({ ...post, upvotes: post.upvotes + 1 });
   }
+}
 
   async function handleDelete() {
     const { error } = await supabase.from("posts").delete().eq("id", id);

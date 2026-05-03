@@ -12,7 +12,15 @@ function Signup() {
 
   async function handleSignup(e) {
     e.preventDefault();
-    const { data, error } = await supabase.auth.signUp({ email, password });
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          username,
+        },
+      },
+    });
 
     if (error) {
       setError(error.message);
